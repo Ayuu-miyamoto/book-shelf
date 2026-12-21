@@ -12,11 +12,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // 前提となるデータから順に投入する
+        $this->call([
+            UserSeeder::class,
+            GenreSeeder::class,
+            BookSeeder::class,
+            ReviewSeeder::class,
+            FavoriteSeeder::class,
+            ReviewLikeSeeder::class,
+        ]);
     }
 }
