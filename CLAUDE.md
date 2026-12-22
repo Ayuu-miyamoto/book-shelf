@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクト概要
 
-読書管理アプリ（bookshelf-app）。Laravel 10（PHP ^8.1）、認証は Laravel Fortify、フロントエンドは Blade + Tailwind CSS 3 + Alpine.js、アセットのビルドは Vite を使用する。README は Laravel 標準のもので、このプロジェクト固有の内容はない。UI の文言・コメント・コミットメッセージは日本語で書く。
+書籍レビューアプリ（bookshelf-app）。Laravel 10（PHP ^8.1）、認証は Laravel Fortify、フロントエンドは Blade + Tailwind CSS 3 + Alpine.js、アセットのビルドは Vite を使用する。README は Laravel 標準のもので、このプロジェクト固有の内容はない。UI の文言・コメント・コミットメッセージは日本語で書く。
 
 ## 開発環境とコマンド
 
