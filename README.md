@@ -1,11 +1,82 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## ER図
+
+BookShelf（書籍レビューアプリ）のデータベース構成です。各テーブルの詳細は [テーブル定義書](docs/table-definition.md) を参照してください。
+
+```mermaid
+erDiagram
+    users ||--o{ books : "登録する"
+    users ||--o{ reviews : "投稿する"
+    users ||--o{ favorites : "お気に入りにする"
+    users ||--o{ review_likes : "いいねする"
+    books ||--o{ reviews : "持つ"
+    books ||--o{ favorites : "登録される"
+    books ||--o{ book_genre : "分類される"
+    genres ||--o{ book_genre : "分類する"
+    reviews ||--o{ review_likes : "いいねされる"
+
+    users {
+        bigint id PK
+        varchar name
+        varchar email UK
+        timestamp email_verified_at
+        varchar password
+        varchar remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    genres {
+        bigint id PK
+        varchar name UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    books {
+        bigint id PK
+        bigint user_id FK "作成者"
+        varchar title
+        varchar author
+        varchar isbn UK "ISBN-13"
+        date published_date
+        text description
+        varchar image_url
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    book_genre {
+        bigint book_id PK, FK
+        bigint genre_id PK, FK
+    }
+
+    reviews {
+        bigint id PK
+        bigint user_id FK "投稿者"
+        bigint book_id FK
+        tinyint rating "1〜5"
+        text comment
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    favorites {
+        bigint id PK
+        bigint user_id FK "UK(user_id, book_id)"
+        bigint book_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    review_likes {
+        bigint id PK
+        bigint user_id FK "UK(user_id, review_id)"
+        bigint review_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+```
 
 ## About Laravel
 
