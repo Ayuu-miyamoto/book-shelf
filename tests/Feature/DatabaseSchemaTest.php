@@ -104,6 +104,23 @@ class DatabaseSchemaTest extends TestCase
         $this->assertTrue($this->attachFails(fn () => $user->likedReviews()->attach($review)));
     }
 
+    public function test_user_cannot_review_the_same_book_twice(): void
+    {
+        $user = User::factory()->create();
+        $book = Book::factory()->create();
+        Review::factory()->for($user)->for($book)->create();
+
+        $this->assertTrue($this->attachFails(
+            fn () => Review::factory()->for($user)->for($book)->create()
+        ));
+
+        // 別のユーザー、別の書籍であれば投稿できる
+        Review::factory()->for($book)->create();
+        Review::factory()->for($user)->create();
+
+        $this->assertDatabaseCount('reviews', 3);
+    }
+
     public function test_deleting_book_deletes_related_data(): void
     {
         $user = User::factory()->create();

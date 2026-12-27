@@ -107,6 +107,8 @@ Laravel 標準の `password_reset_tokens`、`failed_jobs`、`personal_access_tok
 | `created_at` | timestamp | YES | | 投稿日として表示 |
 | `updated_at` | timestamp | YES | | |
 
+同じユーザーが同じ書籍に投稿できるレビューは1件までです（`user_id` と `book_id` の組み合わせのユニーク制約）。
+
 ## favorites（お気に入り）
 
 ユーザーがお気に入りに登録した書籍。
@@ -171,7 +173,6 @@ Laravel 標準の `password_reset_tokens`、`failed_jobs`、`personal_access_tok
 | 項目 | 暫定の実装 | 確認先 |
 | --- | --- | --- |
 | `books.isbn`、`genres.name` のユニーク制約 | 付けている | PM |
-| レビューの (`user_id`, `book_id`) のユニーク制約 | 付けていない（同じユーザーが同じ書籍に複数回レビューできる） | PM |
 | `reviews.rating` が 1〜5 である制約 | DB では制約せず、FormRequest で検証する想定 | コーチ |
 | ユーザー削除時の外部キー | 削除を制限（ユーザー削除機能がないため） | コーチ |
 | 中間テーブルの名前 | `book_genre`（Laravel の慣例）。CLAUDE.md の「テーブルは複数形」との関係は要確認 | コーチ |
