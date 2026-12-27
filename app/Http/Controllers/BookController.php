@@ -52,6 +52,22 @@ class BookController extends Controller
     }
 
     /**
+     * 書籍詳細（ジャンル・レビュー・いいね数。レビューは投稿日時が新しい順）
+     */
+    public function show(Book $book): View
+    {
+        $book->load([
+            'genres',
+            'reviews' => fn ($query) => $query
+                ->with(['user', 'likedByUsers'])
+                ->orderByDesc('created_at')
+                ->orderByDesc('id'),
+        ]);
+
+        return view('books.show', compact('book'));
+    }
+
+    /**
      * 書籍編集フォーム（作成者本人のみ）
      */
     public function edit(Book $book): View
@@ -77,5 +93,18 @@ class BookController extends Controller
         });
 
         return redirect()->route('books.show', $book)->with('success', '書籍を更新しました。');
+    }
+
+    /**
+     * 書籍を削除する（作成者本人のみ）。
+     * レビュー・お気に入り・ジャンル紐付け・いいねは、外部キーの cascade で削除される
+     */
+    public function destroy(Book $book): RedirectResponse
+    {
+        $this->authorize('delete', $book);
+
+        $book->delete();
+
+        return redirect()->route('books.index')->with('success', '書籍を削除しました。');
     }
 }
