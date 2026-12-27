@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\GenreController;
+use App\Http\Controllers\RankingController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +17,22 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+// 書籍一覧（トップ）。ゲストもアクセス可能
+Route::get('/', [BookController::class, 'index'])->name('books.index');
+
+// ランキング。ゲストもアクセス可能
+Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index');
+
+// 認証が必要なルート
+Route::middleware('auth')->group(function () {
+    // /books/create を /books/{book} より先に定義する
+    Route::resource('books', BookController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
+
+    Route::resource('genres', GenreController::class);
+
+    Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
 });
+
+// 書籍詳細。ゲストもアクセス可能
+Route::resource('books', BookController::class)->only(['show']);
