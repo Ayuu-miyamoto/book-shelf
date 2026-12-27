@@ -30,7 +30,7 @@ class AuthenticationTest extends TestCase
             'email' => 'test@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ])->assertRedirect('/books');
+        ])->assertRedirect('/');
 
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', ['email' => 'test@example.com']);
@@ -59,7 +59,7 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create();
 
         $this->post('/login', ['email' => $user->email, 'password' => 'password'])
-            ->assertRedirect('/books');
+            ->assertRedirect('/');
         $this->assertAuthenticatedAs($user);
 
         $this->post('/logout')->assertRedirect('/login');
